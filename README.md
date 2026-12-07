@@ -2,6 +2,7 @@
 
 Official implementation of **"Towards Fair Graph Prompting: A Dual-Prompt Mechanism for Mitigating
 Attribute and Structural Bias"**.
+https://openreview.net/forum?id=Vs9Ja8o4M7
 
 ADPrompt adapts a *frozen* pre-trained GNN to a downstream node-classification task while
 mitigating group unfairness. It learns two lightweight prompt generators:
