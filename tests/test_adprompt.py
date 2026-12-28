@@ -65,14 +65,14 @@ def test_parameter_count_and_frozen_encoder():
 
 def test_ablations_and_backbones():
     x, _, graph = toy_graph()
-    for backbone in ("gcn", "sage", "gat"):
+    for backbone in ("gcn", "sage", "gat", "gin"):
         encoder = Encoder(x.size(1), 16, 2, backbone)
         plain = encoder(x, graph)
         no_prompt = ADPrompt(encoder, use_afr=False, use_amc=False)
         assert torch.allclose(no_prompt.embed(x, graph), plain, atol=1e-6)
-        first_only = ADPrompt(encoder, amc_layers=[1])
-        assert first_only.structure_projectors[1] is None
-        assert first_only.embed(x, graph).shape == plain.shape
+        no_amc = ADPrompt(encoder, use_amc=False)
+        assert all(p is None for p in no_amc.structure_projectors)
+        assert no_amc.embed(x, graph).shape == plain.shape
 
 
 def test_threshold_and_fairness_metrics():

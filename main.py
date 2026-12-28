@@ -1,12 +1,12 @@
 """Prompt tuning and evaluation of ADPrompt.
 
 Examples:
-    # ADPrompt, Credit, InfoMax pre-training, 50-shot, seeds 0-2 (Table 1)
+    # ADPrompt, Credit, InfoMax pre-training, 50-shot, seeds 0-9 (main results)
     python main.py --dataset credit --pretrain infomax
 
-    # ablations (Figures 5-6) and single-layer structure prompts (Table 12)
+    # ablations: without structure prompts (AMC) / without attribute prompts (AFR)
     python main.py --dataset credit --pretrain infomax --no_amc
-    python main.py --dataset credit --pretrain infomax --amc_layers 1
+    python main.py --dataset credit --pretrain infomax --no_afr
 
 The pre-trained encoder of each seed is created on first use and cached in
 ``checkpoints/``.  Results (per seed, mean and std) are written to ``results/``.
@@ -30,16 +30,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--dataset", choices=sorted(DATASETS), default="credit")
     p.add_argument("--task", choices=["binary", "multiclass"], default="binary")
     p.add_argument("--pretrain", choices=sorted(PRETEXTS), default="infomax", help="pre-training strategy")
-    p.add_argument("--backbone", choices=["gcn", "sage", "gat"], default="gcn")
+    p.add_argument("--backbone", choices=["gcn", "sage", "gin", "gat"], default="gcn")
     p.add_argument("--shots", type=int, default=50, help="number of labeled nodes used for prompt tuning")
-    p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    p.add_argument("--seeds", type=int, nargs="+", default=list(range(10)))
     # ADPrompt
-    p.add_argument("--lam", type=float, default=5.0,
+    p.add_argument("--lam", type=float, default=50.0,
                    help="trade-off of the adversarial term; 0 disables the adversary")
     p.add_argument("--no_afr", action="store_true", help="ablation: remove Adaptive Feature Rectification")
     p.add_argument("--no_amc", action="store_true", help="ablation: remove Adaptive Message Calibration")
-    p.add_argument("--amc_layers", type=int, nargs="+", default=None,
-                   help="layers (1-based) that receive structure prompts; default: all")
     p.add_argument("--attr_hidden", type=int, default=64, help="hidden size Du of the attribute projector")
     p.add_argument("--struct_hidden", type=int, default=64, help="hidden size Dw of the structure projectors")
     # backbone / pre-training
@@ -58,7 +56,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--data_root", type=Path, default=None)
     p.add_argument("--checkpoint_dir", type=Path, default=None)
     p.add_argument("--out_dir", type=Path, default=RESULT_ROOT)
-    p.add_argument("--tag", default="", help="suffix appended to the result file name")
     return p
 
 
@@ -66,10 +63,10 @@ def run_name(args) -> str:
     method = "adprompt"
     method += "-noAFR" if args.no_afr else ""
     method += "-noAMC" if args.no_amc else ""
-    method += "-AMC" + "".join(map(str, args.amc_layers)) if args.amc_layers else ""
-    method += f"_lam{args.lam:g}" if args.lam != 5.0 else ""
-    parts = [args.dataset, args.task, args.backbone, args.pretrain, method, f"{args.shots}shot"]
-    return "_".join(parts) + (f"_{args.tag}" if args.tag else "")
+    method += f"_lam{args.lam:g}"
+    if (args.attr_hidden, args.struct_hidden) != (64, 64):
+        method += f"_Du{args.attr_hidden}Dw{args.struct_hidden}"
+    return "_".join([args.dataset, args.task, args.backbone, args.pretrain, method, f"{args.shots}shot"])
 
 
 def run_seed(args, data, graph, seed: int) -> dict:
@@ -85,13 +82,13 @@ def run_seed(args, data, graph, seed: int) -> dict:
     set_seed(seed)  # identical initialization whether or not the encoder was cached
 
     model = ADPrompt(encoder, data.num_classes, use_afr=not args.no_afr, use_amc=not args.no_amc,
-                     amc_layers=args.amc_layers, attr_hidden=args.attr_hidden,
+                     attr_hidden=args.attr_hidden,
                      struct_hidden=args.struct_hidden).to(data.x.device)
     cfg = TrainConfig(epochs=args.epochs, lr=args.lr, weight_decay=args.weight_decay, lam=args.lam,
                       eval_every=args.eval_every)
     result = fit(model, data, graph, split, cfg)
     if model.attribute_projector is not None:
-        # Average prompt coefficient of the sensitive vs. the other dimensions (Figure 3).
+        # Average prompt coefficient of the sensitive vs. the other dimensions.
         with torch.no_grad():
             gates = model.attribute_projector(data.x).mean(dim=0)
         others = torch.ones_like(gates, dtype=torch.bool)

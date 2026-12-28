@@ -5,7 +5,7 @@ Every layer implements the prompted update of Eq. (6):
     h_i^(l) = AGG( h_i^(l-1), { h_j^(l-1) + e_ij^(l-1) : v_j in N(v_i) } )
 
 When no structure projector is passed, a layer reduces to the plain
-GCN / GraphSAGE / GAT layer, so the same classes are used for pre-training
+GCN / GraphSAGE / GAT / GIN layer, so the same classes are used for pre-training
 (without prompts) and for prompt tuning (frozen weights, with prompts).
 Self-loops never carry a prompt.
 """
@@ -104,7 +104,22 @@ class GATLayer(nn.Module):
         return out + self.bias
 
 
-LAYERS = {"gcn": GCNLayer, "sage": SAGELayer, "gat": GATLayer}
+class GINLayer(nn.Module):
+    """GIN layer (eps = 0): ``h_i = MLP(h_i + sum_j (h_j + e_ij))`` with a two-layer MLP."""
+
+    def __init__(self, in_dim: int, out_dim: int):
+        super().__init__()
+        self.lin = nn.Linear(in_dim, out_dim)
+        self.lin_out = nn.Linear(out_dim, out_dim)
+
+    def forward(self, h: torch.Tensor, graph: Graph, projector: Optional[nn.Module] = None) -> torch.Tensor:
+        agg = graph.aggregate(h[graph.src])
+        if projector is not None:
+            agg = agg + projector.aggregate(h, graph, None)
+        return self.lin_out(F.relu(self.lin(h + agg)))
+
+
+LAYERS = {"gcn": GCNLayer, "sage": SAGELayer, "gin": GINLayer, "gat": GATLayer}
 
 
 class Encoder(nn.Module):

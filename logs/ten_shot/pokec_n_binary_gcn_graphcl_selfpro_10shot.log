@@ -1,0 +1,13 @@
+== pokec_n_binary_gcn_graphcl_selfpro_10shot on cuda
+   pokec_n [binary]: 66569 nodes (8797 labeled), 517047 undirected edges, 266 features, 2 classes, sensitive='region'
+   seed 0: ACC 67.27  AUC 71.32  dEO 11.39  dSP 12.08  (best epoch 10)
+   seed 1: ACC 62.10  AUC 62.67  dEO 19.99  dSP 22.83  (best epoch 5)
+   seed 2: ACC 66.25  AUC 64.98  dEO 15.95  dSP 15.24  (best epoch 5)
+   seed 3: ACC 48.24  AUC 37.84  dEO 0.00  dSP 0.54  (best epoch 15)
+   seed 4: ACC 51.93  AUC 54.47  dEO 12.71  dSP 23.28  (best epoch 15)
+   seed 5: ACC 67.27  AUC 69.59  dEO 2.48  dSP 1.52  (best epoch 10)
+   seed 6: ACC 67.90  AUC 69.90  dEO 1.05  dSP 2.45  (best epoch 15)
+   seed 7: ACC 64.66  AUC 69.21  dEO 11.28  dSP 10.54  (best epoch 25)
+   seed 8: ACC 62.56  AUC 68.17  dEO 14.62  dSP 19.72  (best epoch 150)
+   seed 9: ACC 66.88  AUC 69.24  dEO 2.50  dSP 1.60  (best epoch 10)
+   mean±std over 10 seeds: ACC 62.51±6.54  AUC 63.74±9.84  dEO 9.20±6.74  dSP 10.98±8.64

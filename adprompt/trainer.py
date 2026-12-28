@@ -22,7 +22,7 @@ class TrainConfig:
     epochs: int = 300
     lr: float = 1e-3
     weight_decay: float = 1e-4
-    lam: float = 5.0            # trade-off of the adversarial term; 0 disables it
+    lam: float = 50.0           # trade-off of the adversarial term; 0 disables it
     eval_every: int = 5         # validation period (epochs) for model selection
 
 
@@ -73,7 +73,7 @@ def evaluate(prob: np.ndarray, data, idx: torch.Tensor, threshold: Optional[floa
 
 
 def sensitive_probe(h: torch.Tensor, data, split) -> Dict[str, float]:
-    """Linear probe of the sensitive attribute from frozen representations (App. D.12).
+    """Linear probe of the sensitive attribute from frozen representations (sensitive-attribute probing).
 
     A logistic-regression probe is fitted on the training nodes and evaluated
     on the test nodes; 0.5 corresponds to random guessing.
@@ -114,7 +114,7 @@ def fit(model: ADPrompt, data, graph: Graph, split, cfg: TrainConfig) -> Dict[st
     use_adv = cfg.lam > 0
     adversary = opt_adv = None
     if use_adv:
-        adversary = nn.Linear(model.encoder.out_dim, 1).to(device)
+        adversary = nn.Linear(model.encoder.out_dim, 1).to(device)  # adversary omega
         opt_adv = torch.optim.Adam(adversary.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
     num_trainable = sum(p.numel() for p in params)
     num_trainable += sum(p.numel() for p in adversary.parameters()) if use_adv else 0
@@ -141,7 +141,8 @@ def fit(model: ADPrompt, data, graph: Graph, split, cfg: TrainConfig) -> Dict[st
             adv_loss.backward()
             opt_adv.step()
 
-        if epoch % cfg.eval_every == 0 or epoch == cfg.epochs:
+        is_last = epoch == cfg.epochs
+        if epoch % cfg.eval_every == 0 or is_last:
             prob, _ = predict(model, data, graph)
             score = selection_score(evaluate(prob, data, split["val"]))
             if score > best["score"]:

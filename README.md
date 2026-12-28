@@ -21,7 +21,7 @@ sensitive attribute from the final representations (Algorithm 1).
 ```
 adprompt/
   data.py        dataset loading, 60/20/20 split, k-shot sampling
-  encoders.py    GCN / GraphSAGE / GAT layers that accept structure prompts
+  encoders.py    GCN / GraphSAGE / GAT / GIN layers that accept structure prompts
   prompts.py     AttributeProjector (AFR) and StructureProjector (AMC)
   model.py       ADPrompt
   trainer.py     prompt optimization (Algorithm 1), model selection, evaluation, probing
@@ -29,7 +29,9 @@ adprompt/
   metrics.py     ACC, AUC, ΔSP, ΔEO (binary and multi-class), threshold selection
 main.py          prompt tuning + evaluation
 pretrain.py      stand-alone pre-training
-scripts/         reproduce.sh, collect_results.py
+scripts/         one script per experiment (main_results.sh, ablation.sh, ...) and the tools they use
+logs/            raw logs of the reported runs
+results/         result files (per-seed metrics) of these runs
 data/            the four benchmark datasets
 tests/           unit tests
 ```
@@ -62,7 +64,7 @@ working field are labeled; unlabeled nodes stay in the graph.
 ## Quick start
 
 ```bash
-# ADPrompt on Credit with an InfoMax pre-trained GCN, 50-shot, seeds 0-2
+# ADPrompt on Credit with an InfoMax pre-trained GCN, 50-shot, seeds 0-9
 python main.py --dataset credit --pretrain infomax
 
 # another dataset / pre-training strategy / shot number
@@ -83,36 +85,66 @@ Main options of `main.py`:
 | `--dataset` | `credit`, `german`, `pokec_z`, `pokec_n` | `credit` |
 | `--pretrain` | `infomax`, `graphcl`, `gae`, `bgrl` | `infomax` |
 | `--shots` | number of labeled nodes for prompt tuning (balanced over classes) | `50` |
-| `--seeds` | list of seeds | `0 1 2` |
-| `--lam` | trade-off λ of the adversarial loss (`0` disables the adversary) | `5` |
+| `--seeds` | list of seeds | `0 1 ... 9` |
+| `--lam` | trade-off λ of the adversarial loss (`0` disables the adversary) | `50` |
 | `--no_afr`, `--no_amc` | ablations without AFR / AMC | off |
-| `--amc_layers` | layers that receive structure prompts, e.g. `1` | all |
-| `--backbone` | `gcn`, `sage`, `gat` | `gcn` |
+| `--backbone` | `gcn`, `sage`, `gat`, `gin` | `gcn` |
 | `--task` | `binary`, `multiclass` | `binary` |
 
 ## Reproducing the experiments
 
-```bash
-bash scripts/reproduce.sh main          # Tables 1 and 5: 50-shot, all datasets / strategies
-bash scripts/reproduce.sh fewshot       # Table 4: 10-shot
-bash scripts/reproduce.sh ablation      # Figures 5-6, Tables 9 and 13: w/o AFR, w/o AMC
-bash scripts/reproduce.sh placement     # Table 12: structure prompt at a single layer
-bash scripts/reproduce.sh lambda        # Figure 4: λ ∈ {1,...,10} under GraphCL
-bash scripts/reproduce.sh multiclass    # Table 6
-bash scripts/reproduce.sh backbone      # Table 11: GraphSAGE and GAT
-bash scripts/reproduce.sh seeds10       # Table 10: 10 seeds
-```
-
-Result files are aggregated into tables with
+Each experiment has one script. All scripts are run from the repository root, use fixed seeds, and
+need no arguments:
 
 ```bash
-python scripts/collect_results.py                 # ACC / ΔEO / ΔSP, 50-shot
-python scripts/collect_results.py --shots 10
-python scripts/collect_results.py --std           # mean±std over seeds
-python scripts/collect_results.py --task multiclass
-python scripts/collect_results.py --metrics time_s gpu_mem_gb num_trainable --raw   # efficiency
-python scripts/collect_results.py --metrics probe_auc probe_bal_acc                 # probing
+bash scripts/main_results.sh
 ```
+
+| Script | Experiment |
+|---|---|
+| `scripts/main_results.sh` | main results: 50-shot, 4 datasets × 4 pre-training strategies |
+| `scripts/ten_shot.sh` | 10-shot, 4 datasets × 4 pre-training strategies |
+| `scripts/significance.sh` | Wilcoxon signed-rank test of ADPrompt against every compared method over the 16 settings of the main results |
+| `scripts/ablation.sh` | ablation: ADPrompt without AFR / without AMC |
+| `scripts/tradeoff.sh` | accuracy–fairness trade-off of all methods |
+| `scripts/backbone.sh` | GraphSAGE, GAT and GIN backbones (Credit, InfoMax pre-training) |
+| `scripts/multiclass.sh` | four-class node classification on the four datasets (InfoMax pre-training) |
+| `scripts/runtime.sh` | running time, GPU memory, trainable parameters |
+| `scripts/runtime_ablation.sh` | running time and GPU memory with / without AMC |
+| `scripts/probing.sh` | linear probing of the sensitive attribute from the final representations (Credit, GAE pre-training) |
+
+A script named `<name>.sh` writes, for every run, the unedited output to `logs/<name>/<run>.log`
+(one line per seed, then mean±std) and the per-seed validation and test metrics to
+`results/<name>/<run>.json`, and finally prints the table of the experiment and saves it to
+`logs/<name>/<name>.md` (`ablation.sh` and `tradeoff.sh` also save the figure as `logs/<name>/<name>.pdf`). The logs and result files of the reported runs are included in the
+repository.
+
+Seeds are 0–9 (0–2 for the timing runs). A seed fixes the initialization, the pre-training, the
+data split and the k-shot sample. Scripts that compare variants with the full model
+(`ablation.sh`, `runtime_ablation.sh`, `probing.sh`) and scripts that only evaluate existing runs
+(`significance.sh`, `tradeoff.sh`) read the runs of the full model from `results/main_results/` or
+`results/runtime/` instead of repeating them.
+
+The scripts run ADPrompt and its ablations. For the main results, the 10-shot results, the
+backbone experiment and the multi-class experiment, `logs/` and `results/` also contain the runs of the compared methods, made
+with the same seeds, encoders, splits and k-shot samples; their implementations are not part of
+this repository.
+
+The logs are the unedited output of the runs. In the result files, the per-seed values are
+unchanged; machine-specific paths and the entries of command-line options that no longer exist in
+`main.py` were removed from `config` (these options were at their inactive defaults in all reported
+runs; `amc_layers: null` in the stored files is such an option).
+
+In the multi-class task some classes are rare (one class of Credit has 6 nodes). When a class is
+absent from a split, the AUC of that split is undefined: it is printed as `nan` and left out of the
+validation score. scikit-learn prints a warning in that case; these warning lines were removed from
+the stored logs in `logs/multiclass/`, which are otherwise unedited.
+
+The reported runs were made on NVIDIA A40 and V100 GPUs (time and memory: a single NVIDIA RTX PRO
+6000). GPU runs are not bit-reproducible across hardware: with the same seed, most runs agree
+exactly, but a run can select a different checkpoint or threshold on another GPU, which changes
+its metrics by several points on the small German test set (200 nodes). Means over the ten seeds
+are reproduced up to these differences.
 
 ## Experimental protocol
 
@@ -122,24 +154,23 @@ python scripts/collect_results.py --metrics probe_auc probe_bal_acc             
 | Pre-training | 100 epochs, Adam, lr 1e-3, weight decay 1e-5; checkpoint with the lowest self-supervised loss; no labels |
 | Attribute projector ψ | `Linear(Dx→64) – ReLU – Linear(64→Dx) – Sigmoid` |
 | Structure projector φ⁽ˡ⁾ | `LeakyReLU([h_i ‖ h_j] W1) W2`, hidden size 64, one per layer; self-loops carry no prompt |
-| Predictor π / adversary ω | linear layers on the final representation |
-| Objective | prompts and predictor minimize `L_sup + λ L_conf`, λ = 5; the adversary ω minimizes its cross-entropy `L_adv`; alternating updates, one adversary step per prompt step, representations detached for the adversary |
+| Predictor π | `Linear(D_L→1)` on the final representation |
+| Adversary ω | `Linear(D_L→1)` on the final representation |
+| Objective | prompts and predictor minimize `L_sup + λ L_conf`, λ = 50; the adversary ω minimizes its cross-entropy `L_adv`; alternating updates, one adversary step per prompt step, representations detached for the adversary |
 | Adversarial term | `L_conf` is the cross-entropy between the adversary's output and the uniform distribution (minimum `ln 2` when the adversary predicts 0.5). It is the bounded form of `−L_adv`: maximizing `L_adv` directly is unbounded and lets the prompts inflate the representations instead of removing sensitive information |
 | Supervision | task labels of the k-shot nodes only; `L_conf` and `L_adv` are computed on all nodes |
 | Optimizer | Adam, lr 1e-3, weight decay 1e-4, 300 epochs, full batch |
 | Model selection | every 5 epochs on the validation set: `ACC + AUC − (ΔSP + ΔEO)` |
 | Decision threshold | selected once on the validation set (max `TPR − FPR`), applied unchanged to the test set |
 | Split | random 60/20/20 of the labeled nodes; the k-shot set is drawn from the training split |
-| Seeds | 0–2; each seed controls initialization, pre-training, split and k-shot sample |
+| Trade-off λ | 50, the value with the best validation score `ACC + AUC − (ΔSP + ΔEO)` among {1, 2, 5, 10, 20, 50, 100, 200}, averaged over the 16 dataset / pre-training combinations (seeds 0–2) |
+| Seeds | 0–9; each seed controls initialization, pre-training, split and k-shot sample |
 
 Runs on CPU are bit-reproducible with a single thread (`OMP_NUM_THREADS=1`); multi-threaded runs can
 differ slightly between repetitions because of floating-point summation order.
 
 The transductive setting follows prior graph-prompting work: pre-training and prompt tuning use the
 same graph, and test labels are used only for the final evaluation.
-
-The scripts above run ADPrompt and its ablations only; implementations of the compared methods are
-not part of this repository.
 
 ## Tests
 

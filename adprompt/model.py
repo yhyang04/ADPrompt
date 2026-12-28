@@ -21,8 +21,6 @@ class ADPrompt(nn.Module):
         num_classes: number of task classes.
         use_afr: enable Adaptive Feature Rectification (attribute prompts).
         use_amc: enable Adaptive Message Calibration (structure prompts).
-        amc_layers: 1-based indices of the layers that receive structure
-            prompts; ``None`` means all layers.
         attr_hidden: hidden size ``Du`` of the attribute projector.
         struct_hidden: hidden size ``Dw`` of the structure projectors.
     """
@@ -33,7 +31,6 @@ class ADPrompt(nn.Module):
         num_classes: int = 2,
         use_afr: bool = True,
         use_amc: bool = True,
-        amc_layers: Optional[Iterable[int]] = None,
         attr_hidden: int = 64,
         struct_hidden: int = 64,
     ):
@@ -44,14 +41,9 @@ class ADPrompt(nn.Module):
         dims = encoder.input_dims
         self.attribute_projector = AttributeProjector(dims[0], attr_hidden) if use_afr else None
 
-        layers = set(range(1, len(dims) + 1)) if amc_layers is None else set(amc_layers)
-        if not layers <= set(range(1, len(dims) + 1)):
-            raise ValueError(f"amc_layers must be within 1..{len(dims)}")
-        if not use_amc:
-            layers = set()
-        # ``None`` entries are kept so that list positions match layer indices.
+        # One structure projector per layer; ``None`` entries when AMC is disabled.
         self.structure_projectors = nn.ModuleList(
-            StructureProjector(dims[l], struct_hidden) if (l + 1) in layers else None
+            StructureProjector(dims[l], struct_hidden) if use_amc else None
             for l in range(len(dims))
         )
         self.predictor = nn.Linear(encoder.out_dim, self.out_channels)

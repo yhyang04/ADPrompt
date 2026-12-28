@@ -1,4 +1,4 @@
-"""Self-supervised pre-training strategies (Appendix C.2).
+"""Self-supervised pre-training strategies (appendix "Pre-training Strategies").
 
 Four pretext tasks are provided: ``infomax`` (DGI), ``graphcl``, ``gae`` and
 ``bgrl``.  Pre-training uses the attributes and structure of all nodes but no

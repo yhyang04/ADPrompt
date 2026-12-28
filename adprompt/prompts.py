@@ -4,6 +4,8 @@
 * :class:`StructureProjector` -- Adaptive Message Calibration (AMC), Eq. (7)
 """
 
+from typing import Optional
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -56,7 +58,7 @@ class StructureProjector(nn.Module):
         """Structure prompts of all edges, shape ``[num_edges, D]``."""
         return self.w2(self._hidden(h, graph))
 
-    def aggregate(self, h: torch.Tensor, graph, weight: torch.Tensor) -> torch.Tensor:
+    def aggregate(self, h: torch.Tensor, graph, weight: Optional[torch.Tensor]) -> torch.Tensor:
         """``sum_j weight_ij * e_ij`` for every target node, shape ``[N, D]``.
 
         Because ``W2`` is linear, the weighted sum is taken over the

@@ -1,0 +1,13 @@
+== pokec_z_binary_gcn_bgrl_gpf_50shot on cuda
+   pokec_z [binary]: 67796 nodes (10262 labeled), 617958 undirected edges, 277 features, 2 classes, sensitive='region'
+   seed 0: ACC 53.87  AUC 46.37  dEO 0.00  dSP 0.00  (best epoch 45)
+   seed 1: ACC 61.62  AUC 66.40  dEO 5.41  dSP 4.31  (best epoch 135)
+   seed 2: ACC 54.99  AUC 57.08  dEO 13.45  dSP 11.59  (best epoch 170)
+   seed 3: ACC 62.93  AUC 66.39  dEO 1.25  dSP 0.37  (best epoch 155)
+   seed 4: ACC 61.52  AUC 64.06  dEO 11.05  dSP 9.07  (best epoch 175)
+   seed 5: ACC 56.02  AUC 59.22  dEO 11.26  dSP 5.45  (best epoch 20)
+   seed 6: ACC 57.67  AUC 59.87  dEO 3.18  dSP 3.15  (best epoch 45)
+   seed 7: ACC 66.15  AUC 70.89  dEO 3.97  dSP 2.31  (best epoch 300)
+   seed 8: ACC 62.49  AUC 66.17  dEO 3.19  dSP 3.23  (best epoch 170)
+   seed 9: ACC 61.03  AUC 65.02  dEO 1.98  dSP 2.62  (best epoch 140)
+   mean±std over 10 seeds: ACC 59.83±3.77  AUC 62.15±6.55  dEO 5.47±4.48  dSP 4.21±3.47

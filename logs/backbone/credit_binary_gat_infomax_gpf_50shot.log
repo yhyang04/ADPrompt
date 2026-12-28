@@ -1,0 +1,13 @@
+== credit_binary_gat_infomax_gpf_50shot on cuda
+   credit [binary]: 30000 nodes (30000 labeled), 137377 undirected edges, 13 features, 2 classes, sensitive='Age'
+   seed 0: ACC 71.75  AUC 64.68  dEO 3.74  dSP 2.19  (best epoch 170)
+   seed 1: ACC 62.23  AUC 63.27  dEO 1.94  dSP 4.14  (best epoch 5)
+   seed 2: ACC 73.52  AUC 63.85  dEO 3.08  dSP 4.86  (best epoch 275)
+   seed 3: ACC 77.22  AUC 48.20  dEO 0.16  dSP 0.04  (best epoch 5)
+   seed 4: ACC 71.35  AUC 64.73  dEO 11.07  dSP 10.73  (best epoch 35)
+   seed 5: ACC 71.07  AUC 62.78  dEO 1.05  dSP 0.68  (best epoch 290)
+   seed 6: ACC 67.32  AUC 53.62  dEO 13.44  dSP 14.38  (best epoch 5)
+   seed 7: ACC 70.85  AUC 65.60  dEO 3.30  dSP 5.14  (best epoch 60)
+   seed 8: ACC 69.10  AUC 62.57  dEO 3.47  dSP 0.90  (best epoch 20)
+   seed 9: ACC 65.07  AUC 60.98  dEO 0.78  dSP 3.86  (best epoch 115)
+   mean±std over 10 seeds: ACC 69.95±4.05  AUC 61.03±5.35  dEO 4.20±4.22  dSP 4.69±4.36

@@ -24,7 +24,7 @@ def main(argv=None) -> None:
     p.add_argument("--dataset", choices=sorted(DATASETS), default="credit")
     p.add_argument("--task", choices=["binary", "multiclass"], default="binary")
     p.add_argument("--pretrain", choices=sorted(PRETEXTS), default="infomax")
-    p.add_argument("--backbone", choices=["gcn", "sage", "gat"], default="gcn")
+    p.add_argument("--backbone", choices=["gcn", "sage", "gin", "gat"], default="gcn")
     p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     p.add_argument("--hidden_dim", type=int, default=128)
     p.add_argument("--num_layers", type=int, default=2)

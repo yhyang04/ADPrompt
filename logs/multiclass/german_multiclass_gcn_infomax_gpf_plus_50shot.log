@@ -1,0 +1,13 @@
+== german_multiclass_gcn_infomax_gpf_plus_50shot on cuda
+   german [multiclass]: 1000 nodes (1000 labeled), 21742 undirected edges, 26 features, 4 classes, sensitive='Gender'
+   seed 0: ACC 38.00  AUC 70.62  dEO 12.51  dSP 9.11  (best epoch 300)
+   seed 1: ACC 50.50  AUC 81.58  dEO 9.59  dSP 13.14  (best epoch 300)
+   seed 2: ACC 50.00  AUC 80.94  dEO 32.81  dSP 17.38  (best epoch 300)
+   seed 3: ACC 58.00  AUC 84.45  dEO 27.08  dSP 13.87  (best epoch 300)
+   seed 4: ACC 45.00  AUC 73.08  dEO 30.69  dSP 19.24  (best epoch 265)
+   seed 5: ACC 52.50  AUC 82.36  dEO 47.35  dSP 27.77  (best epoch 290)
+   seed 6: ACC 53.00  AUC 55.73  dEO 4.83  dSP 4.27  (best epoch 10)
+   seed 7: ACC 49.50  AUC 78.87  dEO 20.34  dSP 14.34  (best epoch 235)
+   seed 8: ACC 56.00  AUC 82.62  dEO 20.78  dSP 10.00  (best epoch 295)
+   seed 9: ACC 53.00  AUC 80.53  dEO 28.04  dSP 17.97  (best epoch 300)
+   mean±std over 10 seeds: ACC 50.55±5.39  AUC 77.08±8.23  dEO 23.40±11.92  dSP 14.71±6.12

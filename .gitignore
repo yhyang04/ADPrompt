@@ -1,19 +1,5 @@
-# Python
 __pycache__/
-*.py[cod]
-.ipynb_checkpoints/
-.pytest_cache/
-*.egg-info/
-
-# Experiment outputs
-checkpoints/
-results/
-figures/
-*.pt
-*.pth
-*.log
-
-# OS / editors
+*.pyc
 .DS_Store
-.vscode/
-.idea/
+# pre-trained encoders are created on first use
+checkpoints/

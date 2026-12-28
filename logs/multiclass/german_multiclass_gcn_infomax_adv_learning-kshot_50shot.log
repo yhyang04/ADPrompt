@@ -1,0 +1,13 @@
+== german_multiclass_gcn_infomax_adv_learning-kshot_50shot on cuda
+   german [multiclass]: 1000 nodes (1000 labeled), 21742 undirected edges, 26 features, 4 classes, sensitive='Gender'
+   seed 0: ACC 57.50  AUC 84.96  dEO 22.61  dSP 9.94  (best epoch 0)
+   seed 1: ACC 64.50  AUC 87.64  dEO 20.55  dSP 12.51  (best epoch 0)
+   seed 2: ACC 61.50  AUC 83.08  dEO 21.45  dSP 10.18  (best epoch 0)
+   seed 3: ACC 66.00  AUC 85.07  dEO 9.67  dSP 8.01  (best epoch 0)
+   seed 4: ACC 65.50  AUC 87.44  dEO 28.13  dSP 7.99  (best epoch 0)
+   seed 5: ACC 66.00  AUC 87.15  dEO 17.75  dSP 9.28  (best epoch 0)
+   seed 6: ACC 56.50  AUC 83.56  dEO 19.03  dSP 13.05  (best epoch 0)
+   seed 7: ACC 63.50  AUC 86.80  dEO 21.28  dSP 9.51  (best epoch 0)
+   seed 8: ACC 65.00  AUC 86.33  dEO 30.43  dSP 15.71  (best epoch 0)
+   seed 9: ACC 64.50  AUC 87.36  dEO 43.61  dSP 17.48  (best epoch 0)
+   mean±std over 10 seeds: ACC 63.05±3.28  AUC 85.94±1.58  dEO 23.45±8.58  dSP 11.37±3.07

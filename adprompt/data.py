@@ -89,7 +89,7 @@ def _binary_labels(name: str, values: np.ndarray) -> np.ndarray:
 
 
 def _multiclass_labels(name: str, values: np.ndarray) -> np.ndarray:
-    """Four-class task label (Table 2 of the paper)."""
+    """Four-class task label (dataset table of the paper)."""
     if name.startswith("pokec"):
         return pd.cut(values, bins=POKEC_AGE_BINS, labels=False).astype(np.int64)
     # Credit / German: re-index the distinct values as 0..K-1.
@@ -131,7 +131,7 @@ def load_dataset(name: str, task: str = "binary", root: Optional[Path] = None) -
 
     Args:
         name: one of ``credit``, ``german``, ``pokec_z``, ``pokec_n``.
-        task: ``binary`` (main experiments) or ``multiclass`` (Table 6).
+        task: ``binary`` (main experiments) or ``multiclass`` (multi-class experiment).
         root: directory holding the data files (defaults to ``./data``).
     """
     if name not in DATASETS:
@@ -187,18 +187,19 @@ def make_split(
     per class) drawn from the training split.  Everything is re-drawn per seed.
     """
     rng = np.random.default_rng(seed)
-    labeled = torch.nonzero(data.y >= 0).view(-1).numpy()
+    y_all = data.y.cpu()
+    labeled = torch.nonzero(y_all >= 0).view(-1).numpy()
     labeled = rng.permutation(labeled)
     n_train = int(train_ratio * len(labeled))
     n_val = int(val_ratio * len(labeled))
     train, val, test = np.split(labeled, [n_train, n_train + n_val])
 
-    y_train = data.y[train].numpy()
+    y_train = y_all[train].numpy()
     per_class = max(shots // data.num_classes, 1)
     few_shot = []
     for c in range(data.num_classes):
-        candidates = train[y_train == c]
-        few_shot.append(rng.permutation(candidates)[:per_class])
+        candidates = rng.permutation(train[y_train == c])
+        few_shot.append(candidates[:per_class])
     few_shot = np.concatenate(few_shot)
 
     as_tensor = lambda idx: torch.from_numpy(np.sort(idx)).long()
