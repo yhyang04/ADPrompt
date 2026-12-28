@@ -86,7 +86,7 @@ Main options of `main.py`:
 | `--pretrain` | `infomax`, `graphcl`, `gae`, `bgrl` | `infomax` |
 | `--shots` | number of labeled nodes for prompt tuning (balanced over classes) | `50` |
 | `--seeds` | list of seeds | `0 1 ... 9` |
-| `--lam` | trade-off λ of the adversarial loss (`0` disables the adversary) | `50` |
+| `--lam` | trade-off λ of the adversarial loss (`0` disables the adversary) | `5` |
 | `--no_afr`, `--no_amc` | ablations without AFR / AMC | off |
 | `--backbone` | `gcn`, `sage`, `gat`, `gin` | `gcn` |
 | `--task` | `binary`, `multiclass` | `binary` |
