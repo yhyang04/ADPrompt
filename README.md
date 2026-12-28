@@ -156,14 +156,14 @@ are reproduced up to these differences.
 | Structure projector φ⁽ˡ⁾ | `LeakyReLU([h_i ‖ h_j] W1) W2`, hidden size 64, one per layer; self-loops carry no prompt |
 | Predictor π | `Linear(D_L→1)` on the final representation |
 | Adversary ω | `Linear(D_L→1)` on the final representation |
-| Objective | prompts and predictor minimize `L_sup + λ L_conf`, λ = 50; the adversary ω minimizes its cross-entropy `L_adv`; alternating updates, one adversary step per prompt step, representations detached for the adversary |
+| Objective | prompts and predictor minimize `L_sup + λ L_conf`, λ = 5; the adversary ω minimizes its cross-entropy `L_adv`; alternating updates, one adversary step per prompt step, representations detached for the adversary |
 | Adversarial term | `L_conf` is the cross-entropy between the adversary's output and the uniform distribution (minimum `ln 2` when the adversary predicts 0.5). It is the bounded form of `−L_adv`: maximizing `L_adv` directly is unbounded and lets the prompts inflate the representations instead of removing sensitive information |
 | Supervision | task labels of the k-shot nodes only; `L_conf` and `L_adv` are computed on all nodes |
 | Optimizer | Adam, lr 1e-3, weight decay 1e-4, 300 epochs, full batch |
 | Model selection | every 5 epochs on the validation set: `ACC + AUC − (ΔSP + ΔEO)` |
 | Decision threshold | selected once on the validation set (max `TPR − FPR`), applied unchanged to the test set |
 | Split | random 60/20/20 of the labeled nodes; the k-shot set is drawn from the training split |
-| Trade-off λ | 50, the value with the best validation score `ACC + AUC − (ΔSP + ΔEO)` among {1, 2, 5, 10, 20, 50, 100, 200}, averaged over the 16 dataset / pre-training combinations (seeds 0–2) |
+| Trade-off λ | 5, the value with the best validation score `ACC + AUC − (ΔSP + ΔEO)` among {1, 2, 3，4，5，6，7，8，9，10}, averaged over the 16 dataset  |
 | Seeds | 0–9; each seed controls initialization, pre-training, split and k-shot sample |
 
 Runs on CPU are bit-reproducible with a single thread (`OMP_NUM_THREADS=1`); multi-threaded runs can
