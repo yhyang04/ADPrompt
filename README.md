@@ -181,11 +181,12 @@ pip install pytest && python -m pytest tests
 ## Citation
 
 ```bibtex
-@article{adprompt,
+@article{yang2026adprompt,
   title   = {Towards Fair Graph Prompting: A Dual-Prompt Mechanism for Mitigating Attribute and Structural Bias},
-  author  = {Anonymous},
-  journal = {Under review},
-  year    = {2026}
+  author  = {Yuhan Yang and Xingbo Fu and Jundong Li},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2026},
+  url     = {https://openreview.net/forum?id=Vs9Ja8o4M7}
 }
 ```
 
