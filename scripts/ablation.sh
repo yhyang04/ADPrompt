@@ -14,4 +14,4 @@ for d in $DATASETS; do for p in infomax graphcl; do
 done; done
 
 collect ablation --results results/ablation results/main_results --method adprompt --pretrains infomax graphcl
-python scripts/plot_ablation.py --full results/main_results --ablation results/ablation --out logs/ablation/ablation.pdf
+$PYTHON scripts/plot_ablation.py --full results/main_results --ablation results/ablation --out logs/ablation/ablation.pdf

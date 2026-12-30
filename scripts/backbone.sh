@@ -4,18 +4,21 @@
 #
 #   bash scripts/backbone.sh
 #
-# The script runs ADPrompt.  The logs and result files of the compared methods are in
-# logs/backbone/ and results/backbone/ (same seeds, encoders, splits and k-shot samples).
+# ADPrompt is compared with GPF, GPF+ and FPrompt on the same seeds, pre-trained encoders, splits
+# and k-shot samples.
 source "$(dirname "$0")/common.sh"
 
 for b in sage gat gin; do
   run backbone --dataset credit --pretrain infomax --backbone "$b"
+  for m in gpf gpf_plus fprompt; do
+    run_baseline backbone --dataset credit --pretrain infomax --backbone "$b" --method "$m"
+  done
 done
 
 # one table per backbone, saved to logs/backbone/backbone.md
 : > logs/backbone/backbone.md
 for b in sage gat gin; do
   echo "Backbone: $b" | tee -a logs/backbone/backbone.md
-  python scripts/collect_results.py --results results/backbone --backbone "$b" --datasets credit \
+  $PYTHON scripts/collect_results.py --results results/backbone --backbone "$b" --datasets credit \
     --pretrains infomax --std | tee -a logs/backbone/backbone.md
 done

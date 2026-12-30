@@ -10,4 +10,4 @@
 source "$(dirname "$0")/common.sh"
 
 collect tradeoff --results results/main_results --metrics test_acc fairness_gap
-python scripts/plot_tradeoff.py --results results/main_results --out logs/tradeoff/tradeoff.pdf
+$PYTHON scripts/plot_tradeoff.py --results results/main_results --out logs/tradeoff/tradeoff.pdf

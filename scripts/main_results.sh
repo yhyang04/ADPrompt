@@ -4,13 +4,15 @@
 #
 #   bash scripts/main_results.sh
 #
-# The script runs ADPrompt.  The logs and result files of the compared methods in
-# logs/main_results/ and results/main_results/ come from the same seeds, encoders, splits and
-# k-shot samples; their implementations are not part of this repository.
+# ADPrompt and the seven compared methods are run with the same seeds, pre-trained encoders,
+# splits and k-shot samples.
 source "$(dirname "$0")/common.sh"
 
 for d in $DATASETS; do for p in $PRETRAINS; do
   run main_results --dataset "$d" --pretrain "$p"
+  for m in $BASELINES; do
+    run_baseline main_results --dataset "$d" --pretrain "$p" --method "$m"
+  done
 done; done
 
 collect main_results --results results/main_results --std

@@ -9,4 +9,4 @@
 source "$(dirname "$0")/common.sh"
 
 mkdir -p logs/significance
-python scripts/significance_test.py --results results/main_results | tee logs/significance/significance.md
+$PYTHON scripts/significance_test.py --results results/main_results | tee logs/significance/significance.md

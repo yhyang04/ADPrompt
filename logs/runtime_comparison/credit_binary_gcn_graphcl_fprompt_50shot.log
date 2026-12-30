@@ -1,0 +1,6 @@
+== credit_binary_gcn_graphcl_fprompt_50shot on cuda
+   credit [binary]: 30000 nodes (30000 labeled), 137377 undirected edges, 13 features, 2 classes, sensitive='Age'
+   seed 0: ACC 71.57  AUC 68.26  dEO 3.11  dSP 2.41  (best epoch 40)
+   seed 1: ACC 68.97  AUC 60.85  dEO 7.78  dSP 11.09  (best epoch 5)
+   seed 2: ACC 70.63  AUC 63.75  dEO 5.56  dSP 7.04  (best epoch 205)
+   mean±std over 3 seeds: ACC 70.39±1.08  AUC 64.29±3.05  dEO 5.48±1.91  dSP 6.85±3.55

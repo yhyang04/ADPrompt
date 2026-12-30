@@ -109,3 +109,30 @@ def test_training_loop_runs():
     result = fit(model, data, graph, split, TrainConfig(epochs=20, lam=1.0))
     assert 0.0 <= result["test_acc"] <= 1.0 and 0.0 <= result["test_dsp"] <= 1.0
     assert result["num_trainable"] > 0 and 0.0 <= result["probe_auc"] <= 1.0
+
+
+def test_baselines_run():
+    from baselines.methods import FAIRNESS_AWARE, PROMPT_BASELINES, linear_probe
+
+    torch.manual_seed(0)
+    x, edge_index, graph = toy_graph(num_nodes=120, num_edges=500)
+
+    class Data:
+        pass
+
+    data = Data()
+    data.x, data.s = x, (x[:, 0] > 0).long()
+    data.y = (x[:, 1] + 0.5 * x[:, 0] > 0).long()
+    data.num_classes = 2
+    perm = torch.randperm(120)
+    split = {"train": perm[:72], "val": perm[72:96], "test": perm[96:], "shots": perm[:20]}
+    for name, cls in PROMPT_BASELINES.items():
+        encoder = Encoder(x.size(1), 16, 2)
+        frozen = [p.clone() for p in encoder.parameters()]
+        model = cls(encoder, 2)
+        model.setup(data, graph, split)
+        result = fit(model, data, graph, split, TrainConfig(epochs=10, lam=5.0 if name in FAIRNESS_AWARE else 0.0))
+        assert 0.0 <= result["test_acc"] <= 1.0, name
+        assert all(torch.equal(a, b) for a, b in zip(frozen, encoder.parameters())), name   # encoder stays frozen
+    probe = linear_probe(Encoder(x.size(1), 16, 2), data, graph, split)
+    assert 0.0 <= probe["test_acc"] <= 1.0 and probe["best_epoch"] == 0

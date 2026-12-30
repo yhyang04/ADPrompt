@@ -1,0 +1,13 @@
+== german_binary_gcn_graphcl_adprompt_lam20_50shot on cuda
+   german [binary]: 1000 nodes (1000 labeled), 21742 undirected edges, 27 features, 2 classes, sensitive='Gender'
+   seed 0: ACC 67.00  AUC 64.28  dEO 0.82  dSP 3.21  (best epoch 220)
+   seed 1: ACC 66.00  AUC 64.14  dEO 3.30  dSP 2.17  (best epoch 50)
+   seed 2: ACC 63.00  AUC 59.01  dEO 0.41  dSP 2.45  (best epoch 50)
+   seed 3: ACC 66.00  AUC 69.01  dEO 0.51  dSP 0.74  (best epoch 85)
+   seed 4: ACC 70.50  AUC 65.71  dEO 13.83  dSP 15.60  (best epoch 95)
+   seed 5: ACC 62.00  AUC 61.24  dEO 21.10  dSP 20.31  (best epoch 45)
+   seed 6: ACC 71.00  AUC 65.47  dEO 10.10  dSP 12.00  (best epoch 45)
+   seed 7: ACC 68.00  AUC 69.41  dEO 8.22  dSP 13.14  (best epoch 155)
+   seed 8: ACC 67.00  AUC 62.92  dEO 5.72  dSP 4.29  (best epoch 35)
+   seed 9: ACC 66.50  AUC 54.35  dEO 11.06  dSP 4.56  (best epoch 80)
+   mean±std over 10 seeds: ACC 66.70±2.68  AUC 63.55±4.29  dEO 7.51±6.40  dSP 7.85±6.46

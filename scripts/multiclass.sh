@@ -4,12 +4,15 @@
 #
 #   bash scripts/multiclass.sh
 #
-# The script runs ADPrompt.  The logs and result files of the compared methods are in
-# logs/multiclass/ and results/multiclass/ (same seeds, encoders, splits and k-shot samples).
+# ADPrompt is compared with Cls. only, Adv. learning, GPF, GPF+ and FPrompt on the same seeds,
+# pre-trained encoders, splits and k-shot samples.
 source "$(dirname "$0")/common.sh"
 
 for d in $DATASETS; do
   run multiclass --dataset "$d" --task multiclass --pretrain infomax
+  for m in cls_only adv_learning gpf gpf_plus fprompt; do
+    run_baseline multiclass --dataset "$d" --task multiclass --pretrain infomax --method "$m"
+  done
 done
 
 collect multiclass --results results/multiclass --task multiclass --pretrains infomax --std
