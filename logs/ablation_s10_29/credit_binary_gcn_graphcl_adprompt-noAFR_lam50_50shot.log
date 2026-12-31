@@ -1,0 +1,23 @@
+== credit_binary_gcn_graphcl_adprompt-noAFR_lam50_50shot on cuda
+   credit [binary]: 30000 nodes (30000 labeled), 137377 undirected edges, 13 features, 2 classes, sensitive='Age'
+   seed 10: ACC 59.57  AUC 62.85  dEO 9.88  dSP 9.81  (best epoch 160)
+   seed 11: ACC 69.28  AUC 62.67  dEO 4.64  dSP 7.78  (best epoch 20)
+   seed 12: ACC 72.77  AUC 67.63  dEO 4.60  dSP 7.44  (best epoch 265)
+   seed 13: ACC 66.13  AUC 65.90  dEO 5.80  dSP 3.45  (best epoch 25)
+   seed 14: ACC 67.43  AUC 68.24  dEO 3.58  dSP 4.20  (best epoch 65)
+   seed 15: ACC 75.65  AUC 66.11  dEO 0.74  dSP 1.14  (best epoch 95)
+   seed 16: ACC 71.48  AUC 69.18  dEO 2.10  dSP 3.74  (best epoch 70)
+   seed 17: ACC 73.52  AUC 70.74  dEO 0.87  dSP 0.64  (best epoch 300)
+   seed 18: ACC 73.87  AUC 65.55  dEO 0.66  dSP 2.31  (best epoch 295)
+   seed 19: ACC 68.52  AUC 65.86  dEO 5.40  dSP 7.50  (best epoch 115)
+   seed 20: ACC 66.03  AUC 67.36  dEO 6.56  dSP 7.61  (best epoch 300)
+   seed 21: ACC 66.65  AUC 67.74  dEO 0.90  dSP 0.87  (best epoch 60)
+   seed 22: ACC 63.92  AUC 52.88  dEO 1.38  dSP 0.63  (best epoch 230)
+   seed 23: ACC 72.60  AUC 64.31  dEO 3.03  dSP 0.67  (best epoch 70)
+   seed 24: ACC 70.32  AUC 67.20  dEO 4.41  dSP 4.12  (best epoch 115)
+   seed 25: ACC 69.52  AUC 71.40  dEO 0.88  dSP 0.79  (best epoch 40)
+   seed 26: ACC 65.13  AUC 61.21  dEO 3.92  dSP 6.73  (best epoch 10)
+   seed 27: ACC 66.45  AUC 61.98  dEO 3.06  dSP 5.44  (best epoch 295)
+   seed 28: ACC 69.55  AUC 65.96  dEO 2.15  dSP 0.55  (best epoch 165)
+   seed 29: ACC 70.42  AUC 69.09  dEO 0.41  dSP 3.21  (best epoch 250)
+   mean±std over 20 seeds: ACC 68.94±3.79  AUC 65.69±3.99  dEO 3.25±2.40  dSP 3.93±2.94

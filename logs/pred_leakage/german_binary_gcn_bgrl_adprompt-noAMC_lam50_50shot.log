@@ -1,0 +1,23 @@
+== german_binary_gcn_bgrl_adprompt-noAMC_lam50_50shot on cuda
+   german [binary]: 1000 nodes (1000 labeled), 21742 undirected edges, 27 features, 2 classes, sensitive='Gender'
+   seed 0: leakage AUC 59.67  (y=1: 60.61)
+   seed 0: ACC 47.50  AUC 47.72  dEO 9.29  dSP 10.85  (best epoch 5)
+   seed 1: leakage AUC 50.47  (y=1: 50.51)
+   seed 1: ACC 60.00  AUC 53.22  dEO 5.08  dSP 4.89  (best epoch 15)
+   seed 2: leakage AUC 53.69  (y=1: 52.18)
+   seed 2: ACC 63.50  AUC 51.28  dEO 1.77  dSP 0.12  (best epoch 105)
+   seed 3: leakage AUC 58.48  (y=1: 62.74)
+   seed 3: ACC 48.50  AUC 49.98  dEO 7.83  dSP 2.74  (best epoch 5)
+   seed 4: leakage AUC 51.19  (y=1: 51.37)
+   seed 4: ACC 49.00  AUC 51.71  dEO 5.32  dSP 9.16  (best epoch 5)
+   seed 5: leakage AUC 58.46  (y=1: 59.68)
+   seed 5: ACC 47.50  AUC 49.43  dEO 11.72  dSP 8.71  (best epoch 75)
+   seed 6: leakage AUC 69.27  (y=1: 69.34)
+   seed 6: ACC 68.00  AUC 55.29  dEO 12.70  dSP 14.98  (best epoch 80)
+   seed 7: leakage AUC 51.57  (y=1: 51.11)
+   seed 7: ACC 66.50  AUC 48.54  dEO 1.51  dSP 1.93  (best epoch 135)
+   seed 8: leakage AUC 60.15  (y=1: 61.76)
+   seed 8: ACC 75.00  AUC 57.03  dEO 1.94  dSP 2.86  (best epoch 10)
+   seed 9: leakage AUC 55.94  (y=1: 50.80)
+   seed 9: ACC 42.50  AUC 47.45  dEO 3.58  dSP 9.99  (best epoch 135)
+   mean±std over 10 seeds: ACC 56.80±10.55  AUC 51.16±3.05  dEO 6.07±3.92  dSP 6.62±4.54

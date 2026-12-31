@@ -53,6 +53,27 @@ def binary_metrics(y_true: np.ndarray, prob: np.ndarray, sens: np.ndarray, thres
     }
 
 
+def prediction_leakage(y_true: np.ndarray, prob: np.ndarray, sens: np.ndarray) -> Dict[str, float]:
+    """How well the sensitive attribute can be inferred from the predicted probability alone.
+
+    ``leak_auc`` is ``max(A, 1 - A)``, where ``A`` is the AUC of the predicted probability of the task
+    label as a score for the sensitive attribute; ``leak_ks`` is the largest Delta_SP over all decision
+    thresholds.  Neither needs a classifier or a threshold.  The ``_pos`` versions use only the nodes
+    with ``y = 1``.  Without any leakage ``leak_auc`` is slightly above 0.5, since the sample is finite.
+    """
+    result = {}
+    for suffix, mask in (("", np.ones(len(sens), dtype=bool)), ("_pos", y_true == 1)):
+        p, s = prob[mask], sens[mask]
+        if len(np.unique(s)) < 2:
+            result[f"leak_auc{suffix}"] = result[f"leak_ks{suffix}"] = float("nan")
+            continue
+        auc = roc_auc_score(s, p)
+        fpr, tpr, _ = roc_curve(s, p, drop_intermediate=False)
+        result[f"leak_auc{suffix}"] = float(max(auc, 1 - auc))
+        result[f"leak_ks{suffix}"] = float(np.abs(tpr - fpr).max())
+    return result
+
+
 def multiclass_metrics(y_true: np.ndarray, prob: np.ndarray, sens: np.ndarray) -> Dict[str, float]:
     """Multi-class metrics: per-class disparities averaged over the K classes.
 

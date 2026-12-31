@@ -13,7 +13,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 
 from adprompt.encoders import Graph
-from adprompt.metrics import binary_metrics, multiclass_metrics, select_threshold, selection_score
+from adprompt.metrics import (binary_metrics, multiclass_metrics, prediction_leakage, select_threshold,
+                              selection_score)
 from adprompt.model import ADPrompt
 
 
@@ -70,6 +71,14 @@ def evaluate(prob: np.ndarray, data, idx: torch.Tensor, threshold: Optional[floa
     metrics = binary_metrics(y, prob[idx], s, threshold)
     metrics["threshold"] = threshold
     return metrics
+
+
+def leakage(prob: np.ndarray, data, idx: torch.Tensor) -> Dict[str, float]:
+    """Leakage of the sensitive attribute through the predictions on the nodes ``idx`` (binary tasks only)."""
+    if prob.ndim == 2:
+        return {}
+    idx = idx.cpu().numpy()
+    return prediction_leakage(data.y.cpu().numpy()[idx], prob[idx], data.s.cpu().numpy()[idx])
 
 
 def sensitive_probe(h: torch.Tensor, data, split) -> Dict[str, float]:
@@ -167,5 +176,6 @@ def fit(model: ADPrompt, data, graph: Graph, split, cfg: TrainConfig) -> Dict[st
         gpu_mem_gb=peak_mem,
         num_trainable=num_trainable,
         **sensitive_probe(h, data, split),
+        **leakage(prob, data, split["test"]),
     )
     return result

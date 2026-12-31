@@ -1,0 +1,23 @@
+== pokec_z_binary_gcn_bgrl_adv_learning-kshot_50shot on cuda
+   pokec_z [binary]: 67796 nodes (10262 labeled), 617958 undirected edges, 277 features, 2 classes, sensitive='region'
+   seed 0: leakage AUC 50.81  (y=1: 51.51)
+   seed 0: ACC 56.99  AUC 59.87  dEO 2.17  dSP 1.49  (best epoch 0)
+   seed 1: leakage AUC 53.72  (y=1: 52.68)
+   seed 1: ACC 62.98  AUC 68.29  dEO 3.62  dSP 4.35  (best epoch 0)
+   seed 2: leakage AUC 62.99  (y=1: 63.88)
+   seed 2: ACC 61.52  AUC 66.04  dEO 21.45  dSP 17.83  (best epoch 0)
+   seed 3: leakage AUC 57.91  (y=1: 57.30)
+   seed 3: ACC 63.96  AUC 67.09  dEO 11.38  dSP 10.45  (best epoch 0)
+   seed 4: leakage AUC 56.90  (y=1: 54.93)
+   seed 4: ACC 65.66  AUC 68.44  dEO 8.31  dSP 6.90  (best epoch 0)
+   seed 5: leakage AUC 66.16  (y=1: 63.47)
+   seed 5: ACC 65.71  AUC 69.23  dEO 22.23  dSP 23.09  (best epoch 0)
+   seed 6: leakage AUC 51.60  (y=1: 52.10)
+   seed 6: ACC 55.24  AUC 57.58  dEO 3.49  dSP 2.35  (best epoch 0)
+   seed 7: leakage AUC 65.34  (y=1: 63.74)
+   seed 7: ACC 67.51  AUC 72.66  dEO 18.36  dSP 19.56  (best epoch 0)
+   seed 8: leakage AUC 50.93  (y=1: 50.81)
+   seed 8: ACC 65.85  AUC 71.63  dEO 0.97  dSP 2.10  (best epoch 0)
+   seed 9: leakage AUC 53.40  (y=1: 53.16)
+   seed 9: ACC 64.39  AUC 69.80  dEO 3.58  dSP 4.49  (best epoch 0)
+   mean±std over 10 seeds: ACC 62.98±3.80  AUC 67.06±4.59  dEO 9.56±7.88  dSP 9.26±7.64

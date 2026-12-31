@@ -23,7 +23,7 @@ import torch.nn.functional as F
 from sklearn.linear_model import LogisticRegression
 
 from adprompt.encoders import Encoder, Graph, freeze
-from adprompt.trainer import evaluate, sensitive_probe
+from adprompt.trainer import evaluate, leakage, sensitive_probe
 
 
 class PromptModel(nn.Module):
@@ -223,5 +223,5 @@ def linear_probe(encoder: Encoder, data, graph: Graph, split) -> Dict[str, float
     result.update({f"test_{k}": v for k, v in test.items() if k != "threshold"})
     result.update(best_epoch=0, time_s=None, gpu_mem_gb=None,
                   num_trainable=int(np.prod(clf.coef_.shape) + clf.intercept_.size),
-                  **sensitive_probe(h, data, split))
+                  **sensitive_probe(h, data, split), **leakage(prob, data, split["test"]))
     return result

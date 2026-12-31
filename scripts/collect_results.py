@@ -25,7 +25,8 @@ from adprompt.utils import load_json  # noqa: E402
 DATASETS = ["credit", "german", "pokec_n", "pokec_z"]
 PRETRAINS = ["infomax", "graphcl", "gae", "bgrl"]
 HEADERS = {"test_acc": "ACC", "test_auc": "AUC", "test_deo": "ΔEO", "test_dsp": "ΔSP",
-           "probe_auc": "Probe AUC", "probe_bal_acc": "Probe bal. acc", "time_s": "Time (s)",
+           "probe_auc": "Probe AUC", "probe_bal_acc": "Probe bal. acc", "leak_auc": "Leakage AUC",
+           "time_s": "Time (s)",
            "gpu_mem_gb": "GPU (GB)", "num_trainable": "Params", "val_score": "Val. score",
            "fairness_gap": "(ΔSP+ΔEO)/2", "gate_sensitive": "Sensitive",
            "gate_nonsensitive": "Non-sensitive (avg.)"}

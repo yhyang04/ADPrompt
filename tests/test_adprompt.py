@@ -92,6 +92,17 @@ def test_threshold_and_fairness_metrics():
     assert mc["acc"] == 1.0 and mc["dsp"] == 0.0 and mc["deo"] == 0.0
 
 
+def test_prediction_leakage():
+    from adprompt.metrics import prediction_leakage
+
+    y, s = np.array([0, 1, 0, 1]), np.array([0, 0, 1, 1])
+    full = prediction_leakage(y, np.array([0.1, 0.2, 0.8, 0.9]), s)
+    assert full["leak_auc"] == 1.0 and full["leak_ks"] == 1.0
+    assert prediction_leakage(y, np.array([0.9, 0.8, 0.2, 0.1]), s)["leak_auc"] == 1.0   # the direction does not matter
+    none = prediction_leakage(y, np.full(4, 0.5), s)
+    assert none["leak_auc"] == 0.5 and none["leak_ks"] == 0.0
+
+
 def test_training_loop_runs():
     torch.manual_seed(0)
     x, edge_index, graph = toy_graph(num_nodes=120, num_edges=500)
@@ -109,6 +120,7 @@ def test_training_loop_runs():
     result = fit(model, data, graph, split, TrainConfig(epochs=20, lam=1.0))
     assert 0.0 <= result["test_acc"] <= 1.0 and 0.0 <= result["test_dsp"] <= 1.0
     assert result["num_trainable"] > 0 and 0.0 <= result["probe_auc"] <= 1.0
+    assert 0.5 <= result["leak_auc"] <= 1.0
 
 
 def test_baselines_run():

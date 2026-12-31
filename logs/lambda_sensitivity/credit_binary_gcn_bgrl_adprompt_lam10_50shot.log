@@ -1,0 +1,13 @@
+== credit_binary_gcn_bgrl_adprompt_lam10_50shot on cuda
+   credit [binary]: 30000 nodes (30000 labeled), 137377 undirected edges, 13 features, 2 classes, sensitive='Age'
+   seed 0: ACC 69.67  AUC 70.36  dEO 1.79  dSP 0.16  (best epoch 60)
+   seed 1: ACC 63.07  AUC 60.80  dEO 9.15  dSP 11.61  (best epoch 10)
+   seed 2: ACC 68.98  AUC 62.15  dEO 0.68  dSP 3.90  (best epoch 45)
+   seed 3: ACC 65.92  AUC 54.97  dEO 1.50  dSP 0.17  (best epoch 5)
+   seed 4: ACC 73.75  AUC 66.53  dEO 10.21  dSP 9.60  (best epoch 25)
+   seed 5: ACC 76.65  AUC 65.10  dEO 3.83  dSP 1.92  (best epoch 140)
+   seed 6: ACC 69.50  AUC 65.66  dEO 4.17  dSP 0.26  (best epoch 60)
+   seed 7: ACC 72.17  AUC 56.58  dEO 2.21  dSP 1.84  (best epoch 85)
+   seed 8: ACC 69.48  AUC 63.27  dEO 1.45  dSP 1.73  (best epoch 15)
+   seed 9: ACC 69.65  AUC 64.82  dEO 0.17  dSP 1.53  (best epoch 55)
+   mean±std over 10 seeds: ACC 69.88±3.60  AUC 63.03±4.39  dEO 3.52±3.31  dSP 3.27±3.84

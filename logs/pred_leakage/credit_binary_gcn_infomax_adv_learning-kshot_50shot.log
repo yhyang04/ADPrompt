@@ -1,0 +1,23 @@
+== credit_binary_gcn_infomax_adv_learning-kshot_50shot on cuda
+   credit [binary]: 30000 nodes (30000 labeled), 137377 undirected edges, 13 features, 2 classes, sensitive='Age'
+   seed 0: leakage AUC 58.94  (y=1: 58.79)
+   seed 0: ACC 68.03  AUC 57.42  dEO 9.31  dSP 9.70  (best epoch 0)
+   seed 1: leakage AUC 62.43  (y=1: 62.15)
+   seed 1: ACC 53.85  AUC 61.83  dEO 18.24  dSP 18.38  (best epoch 0)
+   seed 2: leakage AUC 57.82  (y=1: 57.37)
+   seed 2: ACC 62.33  AUC 64.66  dEO 12.87  dSP 12.83  (best epoch 0)
+   seed 3: leakage AUC 65.08  (y=1: 65.04)
+   seed 3: ACC 74.18  AUC 58.40  dEO 8.74  dSP 10.46  (best epoch 0)
+   seed 4: leakage AUC 65.75  (y=1: 68.04)
+   seed 4: ACC 59.03  AUC 63.98  dEO 29.12  dSP 25.23  (best epoch 0)
+   seed 5: leakage AUC 50.12  (y=1: 51.26)
+   seed 5: ACC 65.63  AUC 60.82  dEO 3.48  dSP 1.18  (best epoch 0)
+   seed 6: leakage AUC 56.82  (y=1: 55.66)
+   seed 6: ACC 57.88  AUC 58.25  dEO 5.50  dSP 8.50  (best epoch 0)
+   seed 7: leakage AUC 55.07  (y=1: 55.48)
+   seed 7: ACC 63.75  AUC 61.25  dEO 6.24  dSP 6.72  (best epoch 0)
+   seed 8: leakage AUC 56.86  (y=1: 57.17)
+   seed 8: ACC 52.72  AUC 56.26  dEO 11.65  dSP 10.12  (best epoch 0)
+   seed 9: leakage AUC 54.86  (y=1: 56.27)
+   seed 9: ACC 60.12  AUC 63.03  dEO 11.31  dSP 9.29  (best epoch 0)
+   mean±std over 10 seeds: ACC 61.75±6.18  AUC 60.59±2.74  dEO 11.65±7.06  dSP 11.24±6.22
